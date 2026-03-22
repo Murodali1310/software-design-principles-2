@@ -7,19 +7,28 @@ import org.springframework.web.client.RestTemplate;
 @Component
 public class RatePrinterService implements CommandLineRunner {
 
+    private final RestTemplate restTemplate;
+
+    public RatePrinterService(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+    }
+
     @Override
     public void run(String... args) throws Exception {
-        RestTemplate restTemplate = new RestTemplate();
-
         while (true) {
             try {
                 RateResponse response = restTemplate.getForObject(
-                        "http://localhost:8080/rpc/rate",
+                        "http://currency-rate-provider/rpc/rate",
                         RateResponse.class
                 );
 
                 if (response != null) {
-                    System.out.println("Current rate " + response.getPair() + ": " + response.getRate());
+                    System.out.println(
+                            "Current rate " + response.getPair()
+                                    + ": " + response.getRate()
+                                    + " | instanceId=" + response.getInstanceId()
+                                    + " | port=" + response.getPort()
+                    );
                 } else {
                     System.out.println("Response is null");
                 }
