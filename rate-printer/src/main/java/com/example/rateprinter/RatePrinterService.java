@@ -24,16 +24,13 @@ public class RatePrinterService implements CommandLineRunner {
 
                 if (response != null) {
                     System.out.println(
-                            "Current rate " + response.getPair()
-                                    + ": " + response.getRate()
+                            "Current rate USDRUB: " + response.getRate()
                                     + " | instanceId=" + response.getInstanceId()
                                     + " | port=" + response.getPort()
                     );
-                } else {
-                    System.out.println("Response is null");
                 }
             } catch (Exception e) {
-                System.out.println("Error while requesting rate: " + e.getMessage());
+                System.out.println("Request failed: " + e.getMessage());
             }
 
             Thread.sleep(5000);
